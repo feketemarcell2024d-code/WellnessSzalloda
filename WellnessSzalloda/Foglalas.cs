@@ -40,13 +40,18 @@ namespace WellnessSzalloda
             {
                 szobaDij = 38000;
             }
-            int wellnessDij = WellnesCSomag ? VendegekSzama * 4500 : 0;
-            int vegosszeg = (szobaDij + wellnessDij) * EjszakakSzama;
+            
 
             if(EjszakakSzama >=5)
             {
                 vegosszeg = (int)(vegosszeg * 0.9);
             }
+
+            if (WellnesCSomag)
+            {
+                vegosszeg += 4500 * EjszakakSzama * VendegekSzama;
+            }
+            int vegosszeg = szobaDij * EjszakakSzama;
             return vegosszeg;
         }
         public override string ToString()
